@@ -1,0 +1,19 @@
+        # To handle the stops constraint, we can't just keep visited nodes.
+        # We need to track the minimum stops for a given cost-to-reach, or 
+        # simpler: track minimum cost to reach a node with 's' stops.
+        # However, a simpler Dijkstra approach often used for this problem:
+        # Standard Dijkstra finds shortest path. Here we have a constraint K.
+        # We can store (stops, node) -> min_cost.
+        
+        # Actually, simpler logic (Bellman-Ford like or BFS) is often cleaner for "at most K stops".
+        # Let's use the typical accumulation array approach or simple BFS/Dijkstra with check.
+        
+        # Using a distance dictionary that tracks min cost checking stops
+        # costs[node] = min_cost found so far. But we might need to revisit a node 
+        # if we reach it with FEWER stops even if cost is higher? 
+        # Actually Dijkstra is good if we include stops in state, but that explodes.
+        
+        # Optimized approach:
+        # Array to store min cost to reach each node.
+        # We relax edges K+1 times.
+        
